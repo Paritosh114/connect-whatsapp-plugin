@@ -1,0 +1,8 @@
+.env
+*.sql
+*.log
+*.bak*
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db

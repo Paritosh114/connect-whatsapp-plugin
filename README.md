@@ -1,10 +1,12 @@
+![Connect for WooCommerce — WhatsApp Automation Plugin](docs/cover.jpg)
+
 # Connect for WooCommerce — WhatsApp Automation Plugin
 
 A WordPress/WooCommerce plugin that connects a store to the **[Connect](https://connect.tapcardss.com)** WhatsApp platform: automated **abandoned-cart recovery**, **order-event notifications**, **customer sync & segmentation**, and a **chatbot order/product lookup** API — all driven from the store's own WooCommerce hooks.
 
-This is the **open-source integration layer** for Connect (a commercial WhatsApp marketing SaaS I build and operate under TapCards LLC). The SaaS backend is private; this plugin — the part that lives in a merchant's store — is open.
+This is the **open-source integration layer** for Connect (a commercial WhatsApp marketing SaaS, on a licensed platform, that I customise, extend and operate under TapCards LLC). The SaaS backend is private; this plugin — the part that lives in a merchant's store — is open.
 
-> 🧩 Pairs with the [Connect platform case study](https://github.com/Paritosh114/connect-whatsapp-platform).
+> Pairs with the [Connect platform case study](https://github.com/Paritosh114/connect-whatsapp-platform).
 
 ![GPLv2](https://img.shields.io/badge/license-GPLv2-blue?style=flat-square) ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white) ![WooCommerce](https://img.shields.io/badge/WooCommerce-96588A?style=flat-square&logo=woocommerce&logoColor=white)
 
@@ -48,11 +50,11 @@ The plugin never stores a WhatsApp session itself — it authenticates to the ho
 
 ## My role
 
-Founder & full-stack engineer — I designed and wrote the plugin end-to-end and built the Connect platform it talks to.
+Founder of TapCards LLC. I designed and wrote this plugin end to end, and I run and extend the Connect platform it talks to.
 
 ## Install (dev)
 
-Copy the folder into `wp-content/plugins/connect-whatsapp/`, activate, then set your Connect base URL + access token under **Connect** in `wp-admin`. Requires WordPress + WooCommerce.
+Copy the folder into `wp-content/plugins/connect-whatsapp/`, activate, then set your Connect base URL + access token under **Connect WhatsApp → Settings** in `wp-admin`. Requires WordPress + WooCommerce.
 
 ## License
 

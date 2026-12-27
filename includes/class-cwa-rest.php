@@ -45,52 +45,51 @@ class CWA_Rest {
         $number = preg_replace('/[^0-9]/', '', (string) $request->get_param('order'));
         $phone  = CWA_API::clean_number($request->get_param('phone'));
 
-        if ($number === '') {
-            // No order number — if a phone was given, return their latest order.
-            if ($phone) { return $this->latest_order_for_phone($phone); }
-            return new WP_REST_Response(array('ok' => false, 'message' => 'order number required'), 200);
+        // An order is only ever shown to the phone number it was placed with.
+        if ($phone === '') {
+            return new WP_REST_Response(array('ok' => true, 'found' => false, 'message' => 'phone required'), 200);
         }
+        if ($number === '') { return $this->latest_order_for_phone($phone); }
 
         $order = wc_get_order((int) $number);
-        if (!$order) {
-            // Successful lookup that matched nothing (ok:true so the chatbot can say "not found").
+        // Same answer for "no such order" and "not your order", so order numbers can't be probed.
+        // ok:true lets the chatbot say "not found".
+        if (!$order instanceof WC_Order || !self::same_phone($order->get_billing_phone(), $phone)) {
             return new WP_REST_Response(array('ok' => true, 'found' => false, 'message' => 'not found'), 200);
-        }
-
-        // If a phone was supplied, verify it matches the order (light identity check).
-        if ($phone) {
-            $op = CWA_API::clean_number($order->get_billing_phone());
-            if ($op && substr($op, -8) !== substr($phone, -8)) {
-                return new WP_REST_Response(array('ok' => true, 'found' => false, 'message' => 'phone mismatch'), 200);
-            }
         }
 
         return new WP_REST_Response(array('ok' => true, 'found' => true, 'order' => $this->order_payload($order)), 200);
     }
 
+    /** Same number, allowing one side to lack the country code or carry a leading 0. Never true for blanks. */
+    protected static function same_phone($a, $b) {
+        $a = ltrim(CWA_API::clean_number($a), '0');
+        $b = ltrim(CWA_API::clean_number($b), '0');
+        if (strlen($a) > strlen($b)) { list($a, $b) = array($b, $a); }
+        return strlen($a) >= 8 && substr($b, -strlen($a)) === $a;
+    }
+
     protected function latest_order_for_phone($phone) {
+        $order = null;
         $ids = wc_get_orders(array(
+            'type'       => 'shop_order',
             'limit'      => 1,
             'orderby'    => 'date',
             'order'      => 'DESC',
             'return'     => 'ids',
             'billing_phone' => $phone, // supported by some setups
         ));
-        // Fallback: meta scan (robust across data stores) if the above returned nothing.
+        // Fallback for numbers saved in another format. Every candidate is re-checked against the phone.
         if (empty($ids)) {
-            $recent = wc_get_orders(array('limit' => 30, 'orderby' => 'date', 'order' => 'DESC', 'return' => 'ids'));
-            foreach ($recent as $id) {
-                $o = wc_get_order($id);
-                if ($o && substr(CWA_API::clean_number($o->get_billing_phone()), -8) === substr($phone, -8)) {
-                    $ids = array($id);
-                    break;
-                }
-            }
+            $ids = wc_get_orders(array('type' => 'shop_order', 'limit' => 30, 'orderby' => 'date', 'order' => 'DESC', 'return' => 'ids'));
         }
-        if (empty($ids)) {
+        foreach ($ids as $id) {
+            $o = wc_get_order($id);
+            if ($o && self::same_phone($o->get_billing_phone(), $phone)) { $order = $o; break; }
+        }
+        if (!$order) {
             return new WP_REST_Response(array('ok' => true, 'found' => false, 'message' => 'no orders for this number'), 200);
         }
-        $order = wc_get_order($ids[0]);
         return new WP_REST_Response(array('ok' => true, 'found' => true, 'order' => $this->order_payload($order)), 200);
     }
 

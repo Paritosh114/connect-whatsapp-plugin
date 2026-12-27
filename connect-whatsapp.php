@@ -3,7 +3,7 @@
  * Plugin Name:       Connect by TapCards — WhatsApp
  * Plugin URI:        https://connect.tapcardss.com
  * Description:       Connect your WordPress/WooCommerce site to Connect by TapCards LLC — a floating WhatsApp chat widget, WooCommerce order notifications over WhatsApp, and lead/CRM capture from your forms. Works with any Connect account via its REST API.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            TapCards LLC
  * Author URI:        https://tapcards.in
  * License:           GPL-2.0-or-later
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit; // No direct access.
 }
 
-define('CWA_VERSION', '1.0.0');
+define('CWA_VERSION', '1.0.1');
 define('CWA_FILE', __FILE__);
 define('CWA_DIR', plugin_dir_path(__FILE__));
 define('CWA_URL', plugin_dir_url(__FILE__));

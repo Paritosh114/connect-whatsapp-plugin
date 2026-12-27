@@ -35,7 +35,7 @@ The plugin never stores a WhatsApp session itself — it authenticates to the ho
 - **Abandoned-cart recovery** — snapshots phone + cart at checkout, and a WP-Cron scanner sends up to three timed WhatsApp reminders, optionally carrying an auto-generated one-time coupon. A `?cwa_recover=` link restores the cart (and re-applies the coupon); a completed order stops the sequence and records recovered revenue.
 - **Order-event automations** — a per-event model (`new_order`, `processing`, `completed`, `cancelled`, `refunded`, COD confirmation, payment reminder, customer welcome, shipment tracking), each with its own on/off toggle and templated message with tokens like `{customer_name} {order_number} {order_total} {order_pay_link} {tracking_link} {items}`.
 - **Customer sync & segmentation** — recomputes each customer's order aggregate (order count, total spent, AOV, categories, payment methods) and pushes it to Connect so audiences (new / repeat / VIP / inactive / COD) can be targeted; includes a bulk backfill of existing customers.
-- **Chatbot store lookup** — read-only REST endpoints (`order-lookup`, `product-search`) secured by a shared, runtime-generated secret, so a Connect chatbot can answer "where's my order?" / "do you stock X?" with live store data.
+- **Chatbot store lookup** — read-only REST endpoints (`order-lookup`, `product-search`) secured by a shared, runtime-generated secret, so a Connect chatbot can answer "where's my order?" / "do you stock X?" with live store data. An order is only shown to the phone number it was placed with.
 - **Lead capture + chat widget** — a floating WhatsApp widget and lead forms that log to a leads table.
 
 ## Engineering notes

@@ -167,6 +167,11 @@ class CWA_Abandoned {
 
     /* ----------------------------------------------------------------- scan */
 
+    /** Seconds since a stored site-local datetime. Rows are saved in the store's own timezone, time() is UTC. */
+    protected static function seconds_since($local) {
+        return time() - strtotime(get_gmt_from_date($local) . ' UTC');
+    }
+
     public function scan() {
         if (!cwa_get('ac_enabled')) { return; }
         global $wpdb;
@@ -188,11 +193,11 @@ class CWA_Abandoned {
             $stage = (int) $row->reminders;          // 0-based: next reminder to send
             if (!isset($delays[$stage])) { continue; }
 
-            $ageMin = (time() - strtotime($row->created_at)) / 60;
+            $ageMin = self::seconds_since($row->created_at) / 60;
             if ($ageMin < $delays[$stage]) { continue; } // not due yet
 
             // Guard: never two reminders in the same scan window.
-            if ($row->last_reminder_at && (time() - strtotime($row->last_reminder_at)) < 300) { continue; }
+            if ($row->last_reminder_at && self::seconds_since($row->last_reminder_at) < 300) { continue; }
 
             $coupon = '';
             if ($this->coupon_stage() === ($stage + 1)) {

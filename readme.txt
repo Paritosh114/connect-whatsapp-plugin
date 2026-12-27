@@ -4,7 +4,7 @@ Tags: whatsapp, woocommerce, chat, crm, notifications
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 
 Connect your WordPress/WooCommerce site to Connect by TapCards LLC — floating WhatsApp chat
@@ -39,6 +39,10 @@ Features:
 * **Send from number** — the connected WhatsApp number (instance) to send from.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: cart reminders are now timed correctly in stores that don't use UTC.
+* Security: the order lookup now needs the phone number the order was placed with.
 
 = 1.0.0 =
 * Initial release: widget, WooCommerce order notifications, form/CRM capture, REST API client.

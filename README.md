@@ -50,7 +50,7 @@ The plugin never stores a WhatsApp session itself — it authenticates to the ho
 
 ## My role
 
-Founder of TapCards LLC. I designed and wrote this plugin end to end, and I run and extend the Connect platform it talks to.
+Founder, TapCards LLC. I designed and wrote this plugin end to end, and I run and extend the Connect platform it talks to.
 
 ## Install (dev)
 
